@@ -1,4 +1,4 @@
-# Phishing Detector
+# Phishing Detector AWS
 
 A phishing email detector in Python, with a command-line tool and a web app.\
 It is deployed on AWS with Terraform: two EC2 instances behind an Application Load Balancer, scan history in RDS PostgreSQL, and monitoring in CloudWatch.
@@ -162,10 +162,10 @@ The load balancer's address changes with every apply, so open the `site_url` fro
 
 ### Monitoring
 
-One CloudWatch dashboard, `phishing-detector`, answers the questions of the assignment.\
+One CloudWatch dashboard, `phishing-detector`, answers five monitoring questions.\
 Each graph is titled with its question.
 
-| Question of the assignment | Dashboard graph |
+| Monitoring question | Dashboard graph |
 |---|---|
 | Are the EC2 instances healthy? | *Are the servers healthy? (load balancer health check)* |
 | How much CPU or system resources? | *How much CPU do the servers use? (%)*<br>*Memory and disk used on the servers (%)* |
@@ -173,7 +173,7 @@ Each graph is titled with its question.
 | Are requests succeeding or failing? | *Do requests succeed or fail? (responses by code)* |
 | Where can the application logs be viewed? | *Where are the app logs? Latest scans and errors (log group /phishing-detector/app)* |
 
-Two more graphs show the response time (for the bonus "consider performance issues") and the database (CPU and open connections).\
+Two more graphs show the response time and the database (CPU and open connections).\
 The full logs are in CloudWatch Logs, log group `/phishing-detector/app`, with one stream per server for the set-up, app and access logs.
 
 Two alarms send an email through SNS, both when they start (ALARM) and when they end (OK):
@@ -258,7 +258,7 @@ Cost so far (19 November): $0.46.
 
 ### Cleanup
 
-The assignment asks to run `terraform destroy` and verify that the resources were removed.\
+Every deployment ends with `terraform destroy` and a check that the resources were removed.\
 `infra/app` is destroyed and verified at the end of every work session (screenshots below), and `infra/base` in the final cleanup.
 
 ```bash

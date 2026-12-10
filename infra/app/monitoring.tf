@@ -1,5 +1,5 @@
 # Monitoring: two alarms by email, and one dashboard that answers the
-# assignment's questions: are the servers healthy, how much CPU and memory
+# five monitoring questions: are the servers healthy, how much CPU and memory
 # they use, how many requests reach the load balancer, whether they succeed
 # or fail, and where the app logs are.
 # The log group (logs.tf) and the email channel of the alarms (alerts.tf) are
